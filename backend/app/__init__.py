@@ -1,1 +1,1 @@
-"""NumLab backend."""
+"""NumLab backend package."""
