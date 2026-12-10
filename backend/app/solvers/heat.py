@@ -54,7 +54,7 @@ def solve_heat_1d(
         )
 
     u = np.zeros((nt, nx), dtype=np.float64)
-    u0 = np.asarray(initial_condition(x), dtype=np.float64)
+    u0 = np.array(initial_condition(x), dtype=np.float64, copy=True)
     if u0.shape != x.shape or not np.all(np.isfinite(u0)):
         raise ValueError("Initial condition produced invalid values.")
     u0[0] = 0.0

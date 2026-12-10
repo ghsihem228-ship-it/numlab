@@ -74,7 +74,7 @@ def api_solve_ode(req: ODERequest) -> dict[str, object]:
             t_span=(req.t0, req.t1),
             y0=np.array(req.y0, dtype=np.float64),
             method=req.method,
-            step_size=abs(dt),
+            step=abs(dt),
         )
         return {
             "t": res.t.tolist(),
