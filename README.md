@@ -5,57 +5,24 @@ and the heat equation through solution, error, and convergence plots.
 
 ## Current module
 
-The ODE library is implemented: Euler, Heun, RK4, and adaptive RK45, including
-scalar/vector states, work limits, timing, and analytical/convergence tests.
-The web app, expression parser, and REST API are planned next. No browser demo
-or GIF is available until the UI is implemented.
+The core backend and web application are now implemented:
+- **ODE solvers (`backend/app/solvers/ode.py`):** Euler, Heun, RK4, and adaptive RK45, with scalar/vector states, work limits, timing, and analytical/convergence tests.
+- **Fourier & 1D Heat solvers (`backend/app/solvers/fourier.py`, `heat.py`):** Fourier series/Gibbs phenomenon lab and 1D heat equation solver.
+- **REST API & safe parser (`backend/app/main.py`, `safe_expr.py`):** Validated FastAPI endpoints with a restricted mathematical expression parser and automated tests (`test_solvers_and_api.py`).
+- **React/TypeScript frontend (`frontend/src/App.tsx`):** Interactive tabs for `ode`, `fourier`, and `heat` with live SVG solution/error/convergence plots (`LinePlot`).
+
+GIF demos, Docker, CI, and deployment configuration are still pending.
 
 ## Quick start
 
-Requires Python 3.12. From the repository root:
+### Backend (Python 3.12 + FastAPI)
+
+From the repository root:
 
 ```bash
 python3.12 -m venv .venv
-.venv/bin/python -m pip install -r backend/requirements-dev.lock
-.venv/bin/python -m pip install --no-deps -e './backend[dev]'
+.venv/bin/pip install -r backend/requirements-dev.lock
+.venv/bin/pip install --no-deps -e './backend[dev]'
 cd backend
 ../.venv/bin/python -m pytest
 ../.venv/bin/ruff check .
-```
-
-Run a problem from the `backend` directory:
-
-```python
-from app.solvers import solve_ode
-
-result = solve_ode(lambda t, y: -y, y0=1.0, t_span=(0.0, 1.0), method="rk4", step=0.01)
-print(result.t[-1], result.y[-1, 0], result.runtime_ms)
-```
-
-Results contain `t`, `y` (samples × state variables), `method`, `runtime_ms`,
-`nfev`, and `steps`. RK45 uses adaptive sample times. Analytical error is
-computed by the caller when a reference solution exists; it is not fabricated
-for arbitrary problems. Callables must be trusted; visitor expression strings
-will use a restricted parser in the API module. No environment variables are
-required for this module; see `.env.example`.
-
-## Mathematics
-
-Euler, Heun, and RK4 have global convergence orders 1, 2, and 4. RK45 uses
-an embedded error estimate to adapt its steps. See [math notes](docs/math-notes.md)
-for formulas, error interpretation, and limits.
-
-## Roadmap
-
-1. ODE solver library and analytical tests (implemented).
-2. Validated REST API with a safe mathematical expression parser.
-3. React/TypeScript ODE page, solution and convergence plots, comparison.
-4. Fourier/Gibbs lab and explicit/Crank–Nicolson heat equation modules.
-5. PNG/CSV exports, shareable links, Docker, CI, deployment, and GIF demos.
-
-The REST API table will be documented when endpoints are implemented.
-The intended deployment is FastAPI on Render and React/Vite on Vercel,
-without a database or paid APIs; free-tier quotas and availability apply.
-
-## 
-numlab-5xbgb64uewfqgymsgeajdp
